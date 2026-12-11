@@ -37,7 +37,7 @@ nav a{color:#fff;text-decoration:none;font-weight:bold;font-size:17px;padding:8p
 <button onclick="sayWord('nest','say2')">🔊 nest</button>
 <button onclick="sayWord('nuts','say3')">🔊 nuts</button>
 <p><button style="background:#EC4899" onclick="rhyme()">🎵 Rhyme Time</button></p>
-<p class=hint id=rhymeTxt></p>
+<p><img id=rhymeImg style="max-width:100%;border-radius:16px;display:none"></p><p class=hint id=rhymeTxt style="display:none"></p>
 
 <div class="banner b3" id=trace>3 · Trace and Write ✏️</div>
 <p class=hint>Trace the letter Nn. Pick a colour!</p>
@@ -68,7 +68,7 @@ function toggleSound(){soundOn=!soundOn;document.getElementById('snd').textConte
 function sayText(t,k){if(soundOn){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.rate=.85;u.lang='en-US';speechSynthesis.speak(u);}if(k)star(k);}
 function sayWord(w,k){sayText(w+'. '+w+'.',k);}
 let picTap=0;document.getElementById('pic').onclick=()=>{picTap++;sayWord(picTap%2?'nest':'nuts','look'+(picTap%2?1:2));};
-function rhyme(){let lines=["N is for nest, n-n-n,", "N is for nuts, n-n-n,", "Clap your hands and sing with me,", "N-n-n, happy as can be!"];document.getElementById('rhymeTxt').innerHTML=lines.join('<br>');star('rhyme');if(!soundOn)return;speechSynthesis.cancel();try{let AC=new(window.AudioContext||window.webkitAudioContext)();let notes=[659,587,523,587,659,659,659];notes.forEach((n,i)=>{let o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=n;g.gain.setValueAtTime(.12,AC.currentTime+i*.32);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+i*.32+.3);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+i*.32);o.stop(AC.currentTime+i*.32+.32);});}catch(e){}let pitches=[1.25,1.15,1.35,1.05];lines.forEach((ln,i)=>{let u=new SpeechSynthesisUtterance(ln);u.lang='en-US';u.rate=.78;u.pitch=pitches[i%4];speechSynthesis.speak(u);});}
+function rhyme(){let lines=["N is for nest, n-n-n,", "N is for nuts, n-n-n,", "Clap your hands and sing with me,", "N-n-n, happy as can be!"];let im=document.getElementById('rhymeImg');im.src=document.getElementById('pic').src;im.style.display='block';star('rhyme');if(!soundOn)return;speechSynthesis.cancel();try{let AC=new(window.AudioContext||window.webkitAudioContext)();let notes=[659,587,523,587,659,659,659];notes.forEach((n,i)=>{let o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=n;g.gain.setValueAtTime(.12,AC.currentTime+i*.32);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+i*.32+.3);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+i*.32);o.stop(AC.currentTime+i*.32+.32);});}catch(e){}let pitches=[1.25,1.15,1.35,1.05];lines.forEach((ln,i)=>{let u=new SpeechSynthesisUtterance(ln);u.lang='en-US';u.rate=.78;u.pitch=pitches[i%4];speechSynthesis.speak(u);});}
 // trace canvas
 let cv=document.getElementById('cv'),ctx=cv.getContext('2d'),col='#E11D48',drawing=false;
 function guide(){ctx.clearRect(0,0,560,340);ctx.font='bold 240px Arial';ctx.textAlign='center';ctx.fillStyle='#DBEAFE';ctx.fillText('Nn',280,255);ctx.strokeStyle='#93C5FD';ctx.setLineDash([8,8]);ctx.strokeText('Nn',280,255);ctx.setLineDash([]);}
